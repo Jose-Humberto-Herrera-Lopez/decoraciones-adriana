@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel de administración — Detalles y Decoraciones Adriana</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rosa: #d4849c;
+    --rosa-suave: #f7e8ed;
+    --rosa-claro: #fdf6f8;
+    --tinta: #3d2c33;
+    --gris: #8a7580;
+    --blanco: #fff;
+    --verde: #2ea36a;
+    --rojo: #c9455b;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--rosa-claro);
+    color: var(--tinta);
+    line-height: 1.55;
+  }
+  h1, h2 { font-family: 'Playfair Display', serif; font-weight: 600; }
+
+  /* ─── Entrada ─── */
+  .login-caja {
+    max-width: 520px; margin: 4vh auto; padding: 2rem 1.6rem 2.2rem;
+    background: var(--blanco); border-radius: 18px;
+    box-shadow: 0 6px 28px rgba(61,44,51,.12);
+  }
+  .login-caja img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; display: block; margin: 0 auto; }
+  .login-caja h1 { text-align: center; font-size: 1.5rem; margin-top: .8rem; }
+  .login-caja .lead { text-align: center; color: var(--gris); font-size: .92rem; margin-top: .3rem; }
+  label { display: block; font-size: .85rem; font-weight: 500; margin-top: 1.1rem; }
+  label .pista { display: block; font-weight: 400; color: var(--gris); font-size: .78rem; }
+  input[type=text], input[type=password], input[type=number], select, textarea {
+    width: 100%; margin-top: .35rem;
+    padding: .6rem .8rem;
+    border: 1.5px solid #e6d3da; border-radius: 10px;
+    font-family: 'Poppins', sans-serif; font-size: .9rem;
+    background: var(--blanco); color: var(--tinta);
+  }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--rosa); border-color: transparent; }
+  .fila-check { display: flex; align-items: center; gap: .5rem; margin-top: .9rem; font-size: .86rem; }
+  .fila-check input { width: 17px; height: 17px; accent-color: var(--rosa); }
+
+  .boton {
+    display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+    border: none; border-radius: 999px; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-weight: 500; font-size: .9rem;
+    padding: .65rem 1.4rem;
+    background: var(--rosa); color: #fff;
+    transition: filter .15s ease, transform .15s ease;
+  }
+  .boton:hover:not(:disabled) { filter: brightness(1.07); transform: translateY(-1px); }
+  .boton:disabled { opacity: .5; cursor: not-allowed; }
+  .boton.ancho { width: 100%; margin-top: 1.4rem; padding: .8rem; font-size: 1rem; }
+  .boton.verde { background: var(--verde); }
+  .boton.gris { background: var(--blanco); color: var(--tinta); border: 1.5px solid #e6d3da; }
+  .boton.chico { padding: .35rem .8rem; font-size: .78rem; }
+
+  .aviso {
+    margin-top: 1.2rem; padding: .8rem 1rem;
+    background: var(--rosa-suave); border-radius: 12px;
+    font-size: .82rem; color: var(--tinta);
+  }
+  .aviso strong { display: block; margin-bottom: .2rem; }
+  .aviso ol { margin: .4rem 0 0 1.1rem; }
+  .aviso a { color: var(--rosa); }
+  .error { margin-top: 1rem; padding: .7rem 1rem; background: #fdeaee; color: var(--rojo); border-radius: 10px; font-size: .85rem; display: none; }
+
+  /* ─── Panel ─── */
+  #panel { display: none; }
+  .barra {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--blanco);
+    box-shadow: 0 2px 14px rgba(61,44,51,.1);
+    padding: .7rem 1rem;
+    display: flex; align-items: center; gap: .7rem; flex-wrap: wrap;
+  }
+  .barra .titulo { font-family: 'Playfair Display', serif; font-size: 1.05rem; margin-right: auto; }
+  .barra .estado { font-size: .8rem; color: var(--gris); }
+  .barra .estado.pendiente { color: var(--rojo); font-weight: 500; }
+
+  .tabs { display: flex; gap: .4rem; padding: 1rem 1rem 0; max-width: 1100px; margin: 0 auto; flex-wrap: wrap; }
+  .tab {
+    border: 1.5px solid var(--rosa); background: var(--blanco); color: var(--tinta);
+    border-radius: 999px; padding: .4rem 1.05rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif; font-size: .85rem;
+  }
+  .tab.activo { background: var(--rosa); color: #fff; }
+  .hoja { max-width: 1100px; margin: 0 auto; padding: 1.2rem 1rem 4rem; display: none; }
+  .hoja.activa { display: block; }
+  .hoja h2 { font-size: 1.25rem; }
+  .hoja .sub { color: var(--gris); font-size: .88rem; margin-top: .2rem; }
+
+  .herramientas {
+    display: flex; gap: .6rem; flex-wrap: wrap; align-items: flex-end;
+    margin: 1rem 0; padding: .9rem 1rem;
+    background: var(--blanco); border-radius: 14px;
+  }
+  .herramientas label { margin-top: 0; }
+  .herramientas .campo { flex: 1 1 180px; }
+
+  .foto-fila {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: .9rem;
+    background: var(--blanco); border-radius: 14px;
+    padding: .8rem; margin-bottom: .7rem;
+    box-shadow: 0 2px 10px rgba(61,44,51,.06);
+  }
+  .foto-fila img { width: 92px; height: 92px; object-fit: cover; border-radius: 10px; background: var(--rosa-suave); }
+  .foto-campos { display: grid; grid-template-columns: 1.4fr 1fr 1fr auto; gap: .6rem; align-items: end; }
+  .foto-campos label { margin-top: 0; font-size: .75rem; color: var(--gris); }
+  .foto-fila.tocada { outline: 2px solid var(--rosa); }
+  .acciones-fila { display: flex; gap: .35rem; }
+
+  .nuevas-lista { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: .8rem; margin-top: 1rem; }
+  .nueva {
+    background: var(--blanco); border-radius: 14px; padding: .7rem;
+    box-shadow: 0 2px 10px rgba(61,44,51,.06);
+  }
+  .nueva img { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 10px; }
+  .nueva label { font-size: .75rem; color: var(--gris); }
+  .zona-suelta {
+    border: 2px dashed var(--rosa); border-radius: 16px;
+    padding: 2rem 1rem; text-align: center; background: var(--blanco);
+    cursor: pointer; margin-top: 1rem;
+  }
+  .zona-suelta:hover { background: var(--rosa-suave); }
+  .zona-suelta .icono { font-size: 2rem; }
+  .zona-suelta p { color: var(--gris); font-size: .88rem; margin-top: .3rem; }
+
+  .campos-negocio { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1rem; max-width: 760px; }
+  .campos-negocio .ancho-total { grid-column: 1 / -1; }
+
+  /* ─── Guardado ─── */
+  .capa {
+    position: fixed; inset: 0; z-index: 90;
+    background: rgba(20,12,16,.6);
+    display: none; align-items: center; justify-content: center; padding: 1rem;
+  }
+  .capa.abierta { display: flex; }
+  .capa .caja {
+    background: var(--blanco); border-radius: 18px; padding: 1.8rem;
+    max-width: 460px; width: 100%; text-align: center;
+  }
+  .capa h2 { font-size: 1.2rem; }
+  .capa p { font-size: .9rem; color: var(--gris); margin-top: .4rem; }
+  .progreso { height: 8px; background: var(--rosa-suave); border-radius: 999px; margin-top: 1rem; overflow: hidden; }
+  .progreso i { display: block; height: 100%; background: var(--rosa); width: 0; transition: width .25s ease; }
+  .capa .botones { margin-top: 1.3rem; display: flex; gap: .6rem; justify-content: center; flex-wrap: wrap; }
+
+  @media (max-width: 700px) {
+    .foto-campos { grid-template-columns: 1fr 1fr; }
+    .foto-fila { grid-template-columns: 70px 1fr; }
+    .foto-fila img { width: 70px; height: 70px; }
+    .campos-negocio { grid-template-columns: 1fr; }
+    .barra .titulo { width: 100%; margin-right: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══ Entrada ═══ -->
+<div id="entrada">
+  <div class="login-caja">
+    <img src="logo.jpg" alt="Logo">
+    <h1>Panel de administración</h1>
+    <p class="lead">Aquí puedes cambiar precios, agregar fotos y editar los datos del negocio.</p>
+
+    <label>Repositorio de GitHub
+      <span class="pista">Se escribe usuario/repositorio — por ejemplo: humberto/decoraciones-adriana</span>
+      <input type="text" id="inRepo" placeholder="usuario/repositorio" autocomplete="off" spellcheck="false">
+    </label>
+
+    <label>Token de acceso
+      <span class="pista">Es tu llave personal de GitHub. Nadie más puede editar sin ella.</span>
+      <input type="password" id="inToken" placeholder="github_pat_..." autocomplete="off" spellcheck="false">
+    </label>
+
+    <div class="fila-check">
+      <input type="checkbox" id="inRecordar" checked>
+      <label for="inRecordar" style="margin:0">Recordar en este aparato</label>
+    </div>
+
+    <button class="boton ancho" id="btnEntrar">Entrar al panel</button>
+    <div class="error" id="errEntrada"></div>
+
+    <div class="aviso">
+      <strong>¿No tienes token todavía?</strong>
+      <ol>
+        <li>Abre <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">esta página de GitHub</a> (estando conectado a tu cuenta).</li>
+        <li>En <em>Repository access</em> elige <em>Only select repositories</em> y marca el repositorio de la página.</li>
+        <li>En <em>Permissions → Repository permissions</em> busca <em>Contents</em> y ponlo en <em>Read and write</em>.</li>
+        <li>Genera el token, cópialo y pégalo aquí arriba.</li>
+      </ol>
+    </div>
+
+    <div class="aviso">
+      <strong>Sobre la seguridad</strong>
+      Esta página es pública, pero sin el token no se puede cambiar nada: la llave es tuya y se guarda solo en este aparato. Si usas una computadora prestada, desmarca «Recordar» o presiona «Salir» al terminar.
+    </div>
+  </div>
+</div>
+
+<!-- ═══ Panel ═══ -->
+<div id="panel">
+  <div class="barra">
+    <span class="titulo">Panel de administración</span>
+    <span class="estado" id="estado">Sin cambios pendientes</span>
+    <button class="boton verde" id="btnGuardar" disabled>Guardar y publicar</button>
+    <button class="boton gris" id="btnSalir">Salir</button>
+  </div>
+
+  <div class="tabs">
+    <button class="tab activo" data-hoja="hFotos">Fotos y precios</button>
+    <button class="tab" data-hoja="hAgregar">Agregar fotos</button>
+    <button class="tab" data-hoja="hNegocio">Datos del negocio</button>
+  </div>
+
+  <!-- Fotos -->
+  <section class="hoja activa" id="hFotos">
+    <h2>Fotos y precios</h2>
+    <p class="sub">Cambia el precio o la categoría de cualquier foto. En la página se muestra como «desde Q…». Si dejas el precio vacío, no se muestra ningún precio.</p>
+
+    <div class="herramientas">
+      <div class="campo">
+        <label>Buscar</label>
+        <input type="text" id="fBuscar" placeholder="Nombre de archivo o título…">
+      </div>
+      <div class="campo">
+        <label>Ver categoría</label>
+        <select id="fCat"></select>
+      </div>
+      <div class="campo">
+        <label>Poner este precio a toda la categoría</label>
+        <input type="number" id="fPrecioMasivo" placeholder="Ej: 250" min="0">
+      </div>
+      <button class="boton chico" id="btnMasivo">Aplicar a la categoría</button>
+    </div>
+
+    <div id="listaFotos"></div>
+  </section>
+
+  <!-- Agregar -->
+  <section class="hoja" id="hAgregar">
+    <h2>Agregar fotos</h2>
+    <p class="sub">Elige fotos de tu computadora o celular. Se achican solas para que la página cargue rápido, y se publican cuando presiones «Guardar y publicar».</p>
+
+    <div class="zona-suelta" id="zonaSuelta">
+      <div class="icono">📷</div>
+      <strong>Toca aquí para elegir fotos</strong>
+      <p>También puedes arrastrarlas hasta este recuadro</p>
+    </div>
+    <input type="file" id="inArchivos" accept="image/*" multiple hidden>
+
+    <div class="nuevas-lista" id="nuevasLista"></div>
+  </section>
+
+  <!-- Negocio -->
+  <section class="hoja" id="hNegocio">
+    <h2>Datos del negocio</h2>
+    <p class="sub">Esto aparece en el encabezado y el pie de la página.</p>
+    <div class="campos-negocio" id="camposNegocio"></div>
+  </section>
+</div>
+
+<!-- Capa de guardado -->
+<div class="capa" id="capa">
+  <div class="caja">
+    <h2 id="capaTitulo">Guardando…</h2>
+    <p id="capaTexto">Preparando los cambios.</p>
+    <div class="progreso"><i id="capaBarra"></i></div>
+    <div class="botones" id="capaBotones" style="display:none">
+      <a class="boton gris" id="capaVer" href="index.html" target="_blank" rel="noopener">Ver la página</a>
+      <button class="boton" id="capaCerrar">Seguir editando</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const API = 'https://api.github.com';
+const LLAVE = 'deco_admin_sesion';
+
+let sesion = null;   // {repo, token, rama}
+let datos = null;    // contenido de datos.json
+let shaDatos = null; // sha del archivo en GitHub
+let nuevas = [];     // fotos pendientes de subir
+let sucio = false;
+
+/* ── utilidades ── */
+const $ = id => document.getElementById(id);
+
+function b64desdeTexto(txt) {
+  const bytes = new TextEncoder().encode(txt);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i += 0x8000) {
+    bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+  }
+  return btoa(bin);
+}
+function textoDesdeB64(b64) {
+  const bin = atob(b64.replace(/\s/g, ''));
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+async function api(ruta, opciones = {}) {
+  const r = await fetch(API + ruta, {
+    ...opciones,
+    headers: {
+      'Authorization': 'Bearer ' + sesion.token,
+      'Accept': 'application/vnd.github+json',
+      'X-GitHub-Api-Version': '2022-11-28',
+      ...(opciones.headers || {})
+    }
+  });
+  if (!r.ok) {
+    let detalle = '';
+    try { detalle = (await r.json()).message || ''; } catch (e) {}
+    if (r.status === 401) throw new Error('El token no es válido o ya venció.');
+    if (r.status === 403) throw new Error('El token no tiene permiso de escritura sobre este repositorio.');
+    if (r.status === 404) throw new Error('No se encontró el repositorio o el archivo. Revisa que el nombre esté bien escrito.');
+    if (r.status === 409 || r.status === 422) throw new Error('Alguien más guardó cambios mientras editabas. Vuelve a entrar para traer la versión más reciente.');
+    throw new Error(detalle || ('Error de GitHub (' + r.status + ')'));
+  }
+  return r.status === 204 ? null : r.json();
+}
+
+function marcarSucio() {
+  sucio = true;
+  $('estado').textContent = 'Tienes cambios sin publicar';
+  $('estado').classList.add('pendiente');
+  $('btnGuardar').disabled = false;
+}
+function limpiarSucio() {
+  sucio = false;
+  $('estado').textContent = 'Todo publicado';
+  $('estado').classList.remove('pendiente');
+  $('btnGuardar').disabled = true;
+}
+
+window.addEventListener('beforeunload', e => {
+  if (sucio) { e.preventDefault(); e.returnValue = ''; }
+});
+
+/* ── entrada ── */
+$('btnEntrar').addEventListener('click', entrar);
+$('inToken').addEventListener('keydown', e => { if (e.key === 'Enter') entrar(); });
+
+async function entrar() {
+  const repo = $('inRepo').value.trim().replace(/^https?:\/\/github\.com\//, '').replace(/\/$/, '');
+  const token = $('inToken').value.trim();
+  const err = $('errEntrada');
+  err.style.display = 'none';
+
+  if (!repo.includes('/') || !token) {
+    err.textContent = 'Escribe el repositorio como usuario/repositorio y pega tu token.';
+    err.style.display = 'block';
+    return;
+  }
+
+  $('btnEntrar').disabled = true;
+  $('btnEntrar').textContent = 'Conectando…';
+  sesion = { repo, token, rama: 'main' };
+
+  try {
+    const info = await api('/repos/' + repo);
+    sesion.rama = info.default_branch || 'main';
+    if (!info.permissions || !info.permissions.push) {
+      throw new Error('Este token puede leer el repositorio pero no escribir en él. Revisa el permiso «Contents: Read and write».');
+    }
+    await cargarDatos();
+
+    if ($('inRecordar').checked) {
+      localStorage.setItem(LLAVE, JSON.stringify(sesion));
+    } else {
+      localStorage.removeItem(LLAVE);
+    }
+
+    $('entrada').style.display = 'none';
+    $('panel').style.display = 'block';
+    construirPanel();
+  } catch (e) {
+    sesion = null;
+    err.textContent = e.message;
+    err.style.display = 'block';
+  } finally {
+    $('btnEntrar').disabled = false;
+    $('btnEntrar').textContent = 'Entrar al panel';
+  }
+}
+
+async function cargarDatos() {
+  const archivo = await api('/repos/' + sesion.repo + '/contents/datos.json?ref=' + sesion.rama);
+  datos = JSON.parse(textoDesdeB64(archivo.content));
+  shaDatos = archivo.sha;
+}
+
+$('btnSalir').addEventListener('click', () => {
+  if (sucio && !confirm('Tienes cambios sin publicar. ¿Salir de todas formas?')) return;
+  localStorage.removeItem(LLAVE);
+  location.reload();
+});
+
+// sesión recordada
+(function () {
+  const guardado = localStorage.getItem(LLAVE);
+  if (!guardado) return;
+  try {
+    const s = JSON.parse(guardado);
+    $('inRepo').value = s.repo || '';
+    $('inToken').value = s.token || '';
+  } catch (e) { localStorage.removeItem(LLAVE); }
+})();
+
+/* ── pestañas ── */
+document.querySelectorAll('.tab').forEach(t => {
+  t.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(x => x.classList.remove('activo'));
+    document.querySelectorAll('.hoja').forEach(x => x.classList.remove('activa'));
+    t.classList.add('activo');
+    $(t.dataset.hoja).classList.add('activa');
+  });
+});
+
+/* ── construir panel ── */
+function construirPanel() {
+  const sel = $('fCat');
+  sel.innerHTML = '<option value="todas">Todas las categorías</option>' +
+    datos.categorias.map(c => `<option value="${c.clave}">${c.nombre}</option>`).join('');
+  sel.addEventListener('change', pintarFotos);
+  $('fBuscar').addEventListener('input', pintarFotos);
+  $('btnMasivo').addEventListener('click', aplicarMasivo);
+
+  pintarFotos();
+  pintarNegocio();
+  limpiarSucio();
+}
+
+function opcionesCat(actual) {
+  return datos.categorias.map(c =>
+    `<option value="${c.clave}"${c.clave === actual ? ' selected' : ''}>${c.nombre}</option>`).join('');
+}
+
+function pintarFotos() {
+  const cont = $('listaFotos');
+  const filtroCat = $('fCat').value;
+  const busca = $('fBuscar').value.trim().toLowerCase();
+  cont.innerHTML = '';
+
+  const lista = datos.fotos
+    .map((f, i) => ({ f, i }))
+    .filter(({ f }) => filtroCat === 'todas' || f.cat === filtroCat)
+    .filter(({ f }) => !busca || f.archivo.toLowerCase().includes(busca) || (f.titulo || '').toLowerCase().includes(busca));
+
+  if (!lista.length) {
+    cont.innerHTML = '<p class="sub">No hay fotos que coincidan.</p>';
+    return;
+  }
+
+  lista.forEach(({ f, i }) => {
+    const fila = document.createElement('div');
+    fila.className = 'foto-fila';
+    fila.innerHTML = `
+      <img loading="lazy" src="fotos/${f.archivo}" alt="">
+      <div class="foto-campos">
+        <div>
+          <label>Categoría</label>
+          <select data-campo="cat">${opcionesCat(f.cat)}</select>
+        </div>
+        <div>
+          <label>Precio (desde Q)</label>
+          <input type="number" data-campo="precio" min="0" value="${f.precio ?? ''}" placeholder="sin precio">
+        </div>
+        <div>
+          <label>Título (opcional)</label>
+          <input type="text" data-campo="titulo" value="${(f.titulo || '').replace(/"/g, '&quot;')}" placeholder="Ej: Arco de globos">
+        </div>
+        <div class="acciones-fila">
+          <button class="boton chico gris" data-accion="destacar" title="Mover al inicio de la galería">★</button>
+          <button class="boton chico gris" data-accion="quitar" title="Quitar de la galería">✕</button>
+        </div>
+      </div>`;
+
+    fila.querySelectorAll('[data-campo]').forEach(campo => {
+      campo.addEventListener('change', () => {
+        const c = campo.dataset.campo;
+        if (c === 'precio') {
+          const v = campo.value.trim();
+          datos.fotos[i].precio = v === '' ? null : Number(v);
+        } else {
+          datos.fotos[i][c] = campo.value;
+        }
+        fila.classList.add('tocada');
+        marcarSucio();
+      });
+    });
+
+    fila.querySelector('[data-accion=destacar]').addEventListener('click', () => {
+      const [foto] = datos.fotos.splice(i, 1);
+      datos.fotos.unshift(foto);
+      marcarSucio();
+      pintarFotos();
+    });
+
+    fila.querySelector('[data-accion=quitar]').addEventListener('click', () => {
+      if (!confirm('¿Quitar esta foto de la galería?\n\nLa foto no se borra del repositorio, solo deja de mostrarse en la página.')) return;
+      datos.fotos.splice(i, 1);
+      marcarSucio();
+      pintarFotos();
+    });
+
+    cont.appendChild(fila);
+  });
+}
+
+function aplicarMasivo() {
+  const cat = $('fCat').value;
+  const valor = $('fPrecioMasivo').value.trim();
+  if (cat === 'todas') { alert('Primero elige una categoría en «Ver categoría».'); return; }
+  const nombre = datos.categorias.find(c => c.clave === cat).nombre;
+  const cuantas = datos.fotos.filter(f => f.cat === cat).length;
+  const texto = valor === '' ? 'quitar el precio' : 'poner «desde Q' + valor + '»';
+  if (!confirm(`¿Seguro que quieres ${texto} a las ${cuantas} fotos de «${nombre}»?`)) return;
+  datos.fotos.forEach(f => { if (f.cat === cat) f.precio = valor === '' ? null : Number(valor); });
+  $('fPrecioMasivo').value = '';
+  marcarSucio();
+  pintarFotos();
+}
+
+/* ── datos del negocio ── */
+const CAMPOS_NEGOCIO = [
+  ['nombre', 'Nombre del negocio', 'texto'],
+  ['lema', 'Lema (frase bajo el nombre)', 'texto'],
+  ['intro', 'Descripción corta', 'area'],
+  ['ubicacion', 'Ubicación', 'texto'],
+  ['horario', 'Horario', 'texto'],
+  ['whatsapp', 'WhatsApp con código de país (sin + ni espacios)', 'texto'],
+  ['telefono', 'Teléfono como se muestra', 'texto'],
+  ['facebook', 'Enlace de Facebook', 'texto'],
+];
+
+function pintarNegocio() {
+  const cont = $('camposNegocio');
+  cont.innerHTML = '';
+  CAMPOS_NEGOCIO.forEach(([clave, etiqueta, tipo]) => {
+    const div = document.createElement('div');
+    if (tipo === 'area') div.className = 'ancho-total';
+    div.innerHTML = `<label>${etiqueta}</label>` +
+      (tipo === 'area'
+        ? `<textarea rows="3" data-neg="${clave}"></textarea>`
+        : `<input type="text" data-neg="${clave}">`);
+    cont.appendChild(div);
+    const campo = div.querySelector('[data-neg]');
+    campo.value = datos.negocio[clave] || '';
+    campo.addEventListener('change', () => {
+      datos.negocio[clave] = campo.value.trim();
+      marcarSucio();
+    });
+  });
+}
+
+/* ── agregar fotos ── */
+$('zonaSuelta').addEventListener('click', () => $('inArchivos').click());
+$('inArchivos').addEventListener('change', e => recibirArchivos(e.target.files));
+['dragover', 'dragenter'].forEach(ev =>
+  $('zonaSuelta').addEventListener(ev, e => { e.preventDefault(); }));
+$('zonaSuelta').addEventListener('drop', e => {
+  e.preventDefault();
+  recibirArchivos(e.dataTransfer.files);
+});
+
+async function recibirArchivos(archivos) {
+  for (const archivo of archivos) {
+    if (!archivo.type.startsWith('image/')) continue;
+    const dataUrl = await achicar(archivo);
+    nuevas.push({
+      nombre: nombreLimpio(archivo.name),
+      dataUrl,
+      cat: datos.categorias[0].clave,
+      precio: '',
+      titulo: ''
+    });
+  }
+  $('inArchivos').value = '';
+  pintarNuevas();
+  if (nuevas.length) marcarSucio();
+}
+
+function nombreLimpio(original) {
+  const base = original.replace(/\.[^.]+$/, '')
+    .toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 40) || 'foto';
+  const marca = Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  return `deco_nueva_${base}_${marca}.jpg`;
+}
+
+function achicar(archivo, maxLado = 1600) {
+  return new Promise((resolve, reject) => {
+    const lector = new FileReader();
+    lector.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        let { width: w, height: h } = img;
+        if (Math.max(w, h) > maxLado) {
+          const factor = maxLado / Math.max(w, h);
+          w = Math.round(w * factor);
+          h = Math.round(h * factor);
+        }
+        const lienzo = document.createElement('canvas');
+        lienzo.width = w; lienzo.height = h;
+        const ctx = lienzo.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, w, h);
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(lienzo.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = () => reject(new Error('No se pudo leer la imagen ' + archivo.name));
+      img.src = lector.result;
+    };
+    lector.onerror = () => reject(new Error('No se pudo abrir ' + archivo.name));
+    lector.readAsDataURL(archivo);
+  });
+}
+
+function pintarNuevas() {
+  const cont = $('nuevasLista');
+  cont.innerHTML = '';
+  nuevas.forEach((n, i) => {
+    const div = document.createElement('div');
+    div.className = 'nueva';
+    div.innerHTML = `
+      <img src="${n.dataUrl}" alt="">
+      <label>Categoría</label>
+      <select data-c="cat">${opcionesCat(n.cat)}</select>
+      <label>Precio (desde Q)</label>
+      <input type="number" data-c="precio" min="0" value="${n.precio}" placeholder="sin precio">
+      <label>Título (opcional)</label>
+      <input type="text" data-c="titulo" value="${n.titulo}" placeholder="Ej: Arco de globos">
+      <button class="boton chico gris" data-quitar style="margin-top:.5rem">Quitar</button>`;
+    div.querySelectorAll('[data-c]').forEach(campo => {
+      campo.addEventListener('change', () => { nuevas[i][campo.dataset.c] = campo.value; });
+    });
+    div.querySelector('[data-quitar]').addEventListener('click', () => {
+      nuevas.splice(i, 1);
+      pintarNuevas();
+    });
+    cont.appendChild(div);
+  });
+  if (nuevas.length) {
+    const p = document.createElement('p');
+    p.className = 'sub';
+    p.style.gridColumn = '1 / -1';
+    p.textContent = nuevas.length + ' foto(s) listas para publicar. Presiona «Guardar y publicar» arriba.';
+    cont.appendChild(p);
+  }
+}
+
+/* ── guardar ── */
+$('btnGuardar').addEventListener('click', guardar);
+$('capaCerrar').addEventListener('click', () => $('capa').classList.remove('abierta'));
+
+function paso(titulo, texto, porcentaje) {
+  $('capaTitulo').textContent = titulo;
+  $('capaTexto').textContent = texto;
+  $('capaBarra').style.width = porcentaje + '%';
+}
+
+async function guardar() {
+  $('capa').classList.add('abierta');
+  $('capaBotones').style.display = 'none';
+  $('capaBarra').style.background = '';
+  $('btnGuardar').disabled = true;
+
+  try {
+    const porSubir = nuevas.length;
+    const total = porSubir + 1;
+    let hechos = 0;
+
+    // Cada foto se saca de la lista en cuanto se sube, para que un reintento
+    // después de un fallo no la vuelva a subir duplicada.
+    while (nuevas.length) {
+      const n = nuevas[0];
+      paso('Subiendo fotos…', `Foto ${hechos + 1} de ${porSubir}`, (hechos / total) * 100);
+      await api('/repos/' + sesion.repo + '/contents/fotos/' + n.nombre, {
+        method: 'PUT',
+        body: JSON.stringify({
+          message: 'Agrega foto ' + n.nombre,
+          content: n.dataUrl.split(',')[1],
+          branch: sesion.rama
+        })
+      });
+      datos.fotos.splice(hechos, 0, {
+        archivo: n.nombre,
+        cat: n.cat,
+        precio: n.precio === '' ? null : Number(n.precio),
+        titulo: n.titulo || ''
+      });
+      nuevas.shift();
+      hechos++;
+      pintarNuevas();
+    }
+
+    paso('Guardando cambios…', 'Publicando precios y datos.', (hechos / total) * 100);
+    const respuesta = await api('/repos/' + sesion.repo + '/contents/datos.json', {
+      method: 'PUT',
+      body: JSON.stringify({
+        message: 'Actualiza galeria y precios desde el panel',
+        content: b64desdeTexto(JSON.stringify(datos, null, 1)),
+        sha: shaDatos,
+        branch: sesion.rama
+      })
+    });
+    shaDatos = respuesta.content.sha;
+
+    paso('¡Listo!', 'Los cambios ya están guardados. La página pública se actualiza en aproximadamente un minuto.', 100);
+    $('capaBotones').style.display = 'flex';
+    limpiarSucio();
+    pintarFotos();
+  } catch (e) {
+    paso('No se pudo guardar', e.message, 100);
+    $('capaBarra').style.background = 'var(--rojo)';
+    $('capaBotones').style.display = 'flex';
+    $('btnGuardar').disabled = false;
+  }
+}
+</script>
+</body>
+</html>

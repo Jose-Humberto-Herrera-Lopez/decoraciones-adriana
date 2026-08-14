@@ -1,0 +1,986 @@
+{
+ "negocio": {
+  "nombre": "Detalles y Decoraciones Adriana",
+  "lema": "Decoraciones y arreglos para toda ocasión",
+  "intro": "Creamos decoraciones con globos, flores y detalles para cumpleaños, XV años, bodas, baby showers y toda clase de celebraciones.",
+  "ubicacion": "Ciudad de Guatemala",
+  "horario": "Siempre abierto",
+  "whatsapp": "50252742005",
+  "telefono": "5274 2005",
+  "facebook": "https://www.facebook.com/profile.php?id=100064158427776",
+  "moneda": "Q"
+ },
+ "categorias": [
+  {
+   "clave": "infantil",
+   "nombre": "Cumpleaños infantiles",
+   "desc": "Piñatas, globos y temáticas favoritas para fiestas de niños."
+  },
+  {
+   "clave": "xv",
+   "nombre": "XV años",
+   "desc": "Decoraciones elegantes para celebrar los XV años."
+  },
+  {
+   "clave": "bodas",
+   "nombre": "Bodas",
+   "desc": "Arreglos y ambientación para el gran día."
+  },
+  {
+   "clave": "bautizos",
+   "nombre": "Bautizos y comuniones",
+   "desc": "Detalles delicados para bautizos y primeras comuniones."
+  },
+  {
+   "clave": "babyshower",
+   "nombre": "Baby showers",
+   "desc": "Bienvenidas dulces para el nuevo bebé."
+  },
+  {
+   "clave": "adultos",
+   "nombre": "Cumpleaños de adultos",
+   "desc": "Cumpleaños y celebraciones para adultos."
+  },
+  {
+   "clave": "ramos",
+   "nombre": "Ramos y arreglos florales",
+   "desc": "Ramos y arreglos florales para regalar en cualquier ocasión."
+  },
+  {
+   "clave": "eventos",
+   "nombre": "Eventos y centros de mesa",
+   "desc": "Centros de mesa y montaje completo de eventos."
+  },
+  {
+   "clave": "regalos",
+   "nombre": "Regalos y canastas",
+   "desc": "Canastas y detalles personalizados para sorprender."
+  }
+ ],
+ "fotos": [
+  {
+   "archivo": "deco_001_1462141079267826.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_003_1462134189268515.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_004_1449151770566757.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_006_1446629887485612.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_007_1446629874152280.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_008_1443528084462459.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_009_1443528081129126.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_010_1443528074462460.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_012_1434094902072444.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_013_1434094875405780.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_014_1425742892907645.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_015_1425742889574312.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_016_1425742886240979.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_017_1425742882907646.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_018_1425742879574313.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_019_1425742876240980.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_020_1425742872907647.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_021_1425742869574314.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_023_1418923050256296.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_024_1418923046922963.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_025_1418918836923384.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_026_1418859420262659.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_027_1408240641324537.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_028_1408240637991204.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_029_1403478915134043.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_030_1403478898467378.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_031_1403478895134045.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_032_1391521526329782.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_033_1391521522996449.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_034_1391521519663116.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_035_1391521516329783.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_036_1391521512996450.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_037_1391512069664061.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_038_1391505869664681.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_039_1389831803165421.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_040_1375218994626702.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_041_1375218987960036.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_042_1375218981293370.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_043_1375218974626704.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_044_1375218967960038.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_045_1375218961293372.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_046_1375218954626706.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_047_1375214021293866.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_048_1375214014627200.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_049_1375214004627201.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_050_1375213997960535.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_051_1375213994627202.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_052_1375213991293869.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_053_1366682425480359.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_054_1366682405480361.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_055_1365094542305814.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_056_1365094538972481.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_057_1365094535639148.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_058_1365094532305815.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_059_1365094528972482.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_060_1365090348972900.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_061_1363496049132330.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_062_1363496045798997.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_063_1347256564089612.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_064_1347244250757510.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_065_1347244247424177.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_066_1345198080962127.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_067_1345198074295461.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_068_1345198067628795.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_069_1345198060962129.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_070_1345198054295463.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_071_1345198010962134.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_072_1345198007628801.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_073_1342234924591776.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_074_1342234921258443.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_076_1338139301668005.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_077_1338139295001339.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_078_1338139285001340.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_079_1338139281668007.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_080_1338139275001341.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_081_1338139231668012.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_082_1338139221668013.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_083_1338139215001347.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_084_1338118705003398.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_085_1332595295555739.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_086_1332595292222406.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_087_1331894162292519.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_088_1329093825905886.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_089_1326903276124941.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_090_1326548619493740.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_091_1323193379829264.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_092_1323193376495931.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_093_1323193373162598.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_094_1323193369829265.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_095_1318903606924908.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_096_1315187667296502.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_097_1315187660629836.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_098_1315187653963170.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_099_1315187647296504.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_100_1315187640629838.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_100827102017343.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_101_1315175860631016.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_102_1315175853964350.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_103_1315175843964351.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_106_1301952881953314.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_107_1298484858966783.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_108_1293090502839552.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_109_1285206573627945.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_110_1285185446963391.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_111_1284543320360937.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_112_1282387123909890.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_113_1282387120576557.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_114_1241722447976358.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_115_1236975721784364.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_116_1120119833469954.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_117_1120115563470381.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_118_1098425305639407.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_119_1098425302306074.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_120_1098420608973210.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_121_1073847814763823.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_122_861324659349474.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_123_861324612682812.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_124_861324582682815.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_125_861324549349485.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_126_861324512682822.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_127_861324486016158.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_128_861324446016162.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_129_861324416016165.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_130_861324382682835.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_131_861324356016171.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_132_861324319349508.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_133_861324276016179.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_134_861324239349516.jpg",
+   "cat": "babyshower",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_135_861324206016186.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_136_861324166016190.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_137_861314392683834.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_138_861314272683846.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_139_861314242683849.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_140_861314219350518.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_141_861314192683854.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_142_769189725229635.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_143_727585876056687.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_144_611130074368935.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_201_1131196932362244.webp",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_202_797150912433516.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_203_592437326238210.jpg",
+   "cat": "xv",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_204_553124330169510.jpg",
+   "cat": "infantil",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_206_384434220323295.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_207_291938856239499.jpg",
+   "cat": "bautizos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_208_291936606239724.jpg",
+   "cat": "regalos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_210_205524218214297.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_212_125059039594149.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_213_100833748683345.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_214_100827275350659.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_302_928102842671655.jpg",
+   "cat": "bodas",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_307_376185394481511.jpg",
+   "cat": "adultos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_308_357576503009067.jpg",
+   "cat": "eventos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_310_100834288683291.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  },
+  {
+   "archivo": "deco_311_100833662016687.jpg",
+   "cat": "ramos",
+   "precio": null,
+   "titulo": ""
+  }
+ ]
+}

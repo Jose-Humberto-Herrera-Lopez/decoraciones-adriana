@@ -74,6 +74,41 @@
   .btn-fb { background: #1877f2; color: #fff; }
   .btn-tel { background: var(--blanco); color: var(--tinta); border: 1.5px solid var(--rosa); }
 
+  /* ─── Secciones ─── */
+  .seccion { max-width: 1300px; margin: 0 auto; padding: 3rem 1rem 1rem; }
+  .seccion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    text-align: center;
+  }
+  .seccion .sub { text-align: center; color: var(--gris); margin: .4rem auto 0; max-width: 620px; }
+  #galeria-seccion { padding-bottom: .4rem; }
+  #como-pedir { padding-bottom: 3.5rem; }
+  .nota-precios {
+    text-align: center; color: var(--gris);
+    font-size: .85rem; margin: .8rem auto 0; max-width: 620px;
+  }
+
+  /* ─── Tarjetas de categorías ─── */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 1.8rem;
+  }
+  .cat-card {
+    border: none; padding: 0; background: var(--blanco);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 3px 12px rgba(61, 44, 51, .08);
+    text-align: left; font-family: 'Poppins', sans-serif;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(61, 44, 51, .16); }
+  .cat-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .cat-card .cat-info { padding: .75rem .9rem .85rem; }
+  .cat-card strong { display: block; font-size: .95rem; font-weight: 600; color: var(--tinta); }
+  .cat-card span { font-size: .8rem; color: var(--gris); }
+
   /* ─── Filtros ─── */
   nav.filtros {
     position: sticky; top: 0; z-index: 50;
@@ -128,7 +163,17 @@
     backdrop-filter: blur(4px);
     pointer-events: none;
   }
+  .tarjeta .precio {
+    position: absolute; right: 10px; bottom: 10px;
+    background: rgba(212, 132, 156, .92);
+    color: #fff;
+    font-size: .72rem; font-weight: 500;
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    pointer-events: none;
+  }
   .vacio { text-align: center; color: var(--gris); padding: 3rem 0; display: none; }
+  .cargando { text-align: center; color: var(--gris); padding: 3rem 0; }
 
   /* ─── Visor (lightbox) ─── */
   .visor {
@@ -164,49 +209,15 @@
     color: rgba(255,255,255,.85); font-size: .85rem;
     background: rgba(0,0,0,.4); padding: .3rem 1rem; border-radius: 999px;
   }
-
-  /* ─── Pie ─── */
-  footer {
-    background: var(--tinta);
-    color: #e9dde2;
-    text-align: center;
-    padding: 2.5rem 1.5rem;
-    font-size: .92rem;
+  .visor .wa-visor {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #25d366; color: #fff;
+    text-decoration: none;
+    padding: .55rem 1.2rem;
+    border-radius: 999px;
+    font-size: .9rem;
+    white-space: nowrap;
   }
-  footer .nombre { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; }
-  footer a { color: #f0b7c8; text-decoration: none; }
-  footer .datos { margin-top: .8rem; line-height: 2; }
-
-  /* ─── Secciones ─── */
-  .seccion { max-width: 1300px; margin: 0 auto; padding: 3rem 1rem 1rem; }
-  .seccion h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(1.5rem, 4vw, 2.1rem);
-    text-align: center;
-  }
-  .seccion .sub { text-align: center; color: var(--gris); margin: .4rem auto 0; max-width: 620px; }
-  #galeria-seccion { padding-bottom: .4rem; }
-  #como-pedir { padding-bottom: 3.5rem; }
-
-  /* ─── Tarjetas de categorías ─── */
-  .cats {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-    gap: 14px;
-    margin-top: 1.8rem;
-  }
-  .cat-card {
-    border: none; padding: 0; background: var(--blanco);
-    border-radius: 16px; overflow: hidden; cursor: pointer;
-    box-shadow: 0 3px 12px rgba(61, 44, 51, .08);
-    text-align: left; font-family: 'Poppins', sans-serif;
-    transition: transform .18s ease, box-shadow .18s ease;
-  }
-  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(61, 44, 51, .16); }
-  .cat-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
-  .cat-card .cat-info { padding: .75rem .9rem .85rem; }
-  .cat-card strong { display: block; font-size: .95rem; font-weight: 600; color: var(--tinta); }
-  .cat-card span { font-size: .8rem; color: var(--gris); }
 
   /* ─── Pasos para pedir ─── */
   .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.8rem; }
@@ -244,20 +255,29 @@
   }
   .wa-flotante:hover { transform: scale(1.08); }
 
-  .visor .wa-visor {
-    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
-    background: #25d366; color: #fff;
-    text-decoration: none;
-    padding: .55rem 1.2rem;
-    border-radius: 999px;
-    font-size: .9rem;
-    white-space: nowrap;
+  /* ─── Pie ─── */
+  footer {
+    background: var(--tinta);
+    color: #e9dde2;
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    font-size: .92rem;
   }
+  footer .nombre { font-family: 'Playfair Display', serif; font-size: 1.3rem; color: #fff; }
+  footer a { color: #f0b7c8; text-decoration: none; }
+  footer .datos { margin-top: .8rem; line-height: 2; }
+  footer .admin { margin-top: 1.4rem; font-size: .78rem; opacity: .45; }
+  footer .admin a { color: #e9dde2; }
 
   @media (max-width: 600px) {
     .galeria { columns: 2 150px; column-gap: 10px; }
     .tarjeta { margin-bottom: 10px; border-radius: 10px; }
+    .tarjeta .etiqueta { font-size: .62rem; padding: .15rem .5rem; left: 6px; bottom: 6px; }
+    .tarjeta .precio { font-size: .65rem; padding: .15rem .5rem; right: 6px; bottom: 6px; }
     .visor .ant, .visor .sig { width: 44px; height: 44px; }
+    .visor img { max-height: 66vh; }
+    .visor .pie { bottom: 76px; font-size: .8rem; max-width: 88vw; text-align: center; }
+    .visor .wa-visor { bottom: 22px; font-size: .85rem; }
     nav.filtros {
       flex-wrap: nowrap;
       overflow-x: auto;
@@ -267,9 +287,6 @@
     }
     nav.filtros::-webkit-scrollbar { display: none; }
     .filtro { flex: 0 0 auto; }
-    .visor img { max-height: 66vh; }
-    .visor .pie { bottom: 76px; font-size: .8rem; max-width: 88vw; text-align: center; }
-    .visor .wa-visor { bottom: 22px; font-size: .85rem; }
     .cats { grid-template-columns: 1fr 1fr; gap: 10px; }
     .cat-card strong { font-size: .85rem; }
     .cat-card .cat-info { padding: .6rem .7rem .7rem; }
@@ -282,15 +299,11 @@
 
 <header>
   <img class="logo" src="logo.jpg" alt="Logo de Detalles y Decoraciones Adriana">
-  <h1>Detalles y Decoraciones Adriana</h1>
-  <p class="tagline">Decoraciones y arreglos para toda ocasión</p>
-  <p class="intro">Creamos decoraciones con globos, flores y detalles para cumpleaños, XV años, bodas, baby showers y toda clase de celebraciones.</p>
-  <p class="ubicacion">📍 Ciudad de Guatemala &nbsp;·&nbsp; Siempre abierto</p>
-  <div class="contactos">
-    <a class="btn btn-wa" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20una%20decoraci%C3%B3n." target="_blank" rel="noopener">💬 Cotiza por WhatsApp</a>
-    <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=100064158427776" target="_blank" rel="noopener">📘 Facebook</a>
-    <a class="btn btn-tel" href="tel:+50252742005">📞 5274 2005</a>
-  </div>
+  <h1 id="hNombre">Detalles y Decoraciones Adriana</h1>
+  <p class="tagline" id="hLema">Decoraciones y arreglos para toda ocasión</p>
+  <p class="intro" id="hIntro"></p>
+  <p class="ubicacion" id="hUbicacion"></p>
+  <div class="contactos" id="hContactos"></div>
 </header>
 
 <section class="seccion" id="servicios">
@@ -302,14 +315,25 @@
 <section class="seccion" id="galeria-seccion">
   <h2 id="galTitulo">Todos nuestros trabajos</h2>
   <p class="sub" id="galDesc"></p>
+  <p class="nota-precios">Los precios que ves son de referencia. El precio final depende del tamaño, los materiales y el lugar — escríbenos y te cotizamos sin compromiso.</p>
 </section>
 
 <nav class="filtros" id="filtros"></nav>
 
 <main>
+  <p class="cargando" id="cargando">Cargando fotos…</p>
   <div class="galeria" id="galeria"></div>
   <p class="vacio" id="vacio">No hay fotos en esta categoría.</p>
 </main>
+
+<div class="visor" id="visor">
+  <button class="cerrar" aria-label="Cerrar">✕</button>
+  <button class="ant" aria-label="Anterior">‹</button>
+  <img id="visorImg" src="" alt="">
+  <button class="sig" aria-label="Siguiente">›</button>
+  <p class="pie" id="visorPie"></p>
+  <a class="wa-visor" id="visorWa" href="#" target="_blank" rel="noopener">💬 Me gustaría algo así — consultar</a>
+</div>
 
 <section class="seccion" id="como-pedir">
   <h2>¿Cómo pedir tu decoración?</h2>
@@ -331,218 +355,23 @@
     </div>
   </div>
   <div class="cta-centro">
-    <a class="btn btn-wa btn-grande" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20cotizar%20una%20decoraci%C3%B3n." target="_blank" rel="noopener">💬 Pedir cotización por WhatsApp</a>
+    <a class="btn btn-wa btn-grande" id="ctaWa" href="#" target="_blank" rel="noopener">💬 Pedir cotización por WhatsApp</a>
   </div>
 </section>
 
-<div class="visor" id="visor">
-  <button class="cerrar" aria-label="Cerrar">✕</button>
-  <button class="ant" aria-label="Anterior">‹</button>
-  <img id="visorImg" src="" alt="">
-  <button class="sig" aria-label="Siguiente">›</button>
-  <p class="pie" id="visorPie"></p>
-  <a class="wa-visor" id="visorWa" href="#" target="_blank" rel="noopener">💬 Me gustaría algo así — consultar</a>
-</div>
-
 <footer>
-  <p class="nombre">Detalles y Decoraciones Adriana</p>
-  <p class="datos">
-    📍 Ciudad de Guatemala<br>
-    💬 <a href="https://wa.me/50252742005">WhatsApp 5274 2005</a><br>
-    📘 <a href="https://www.facebook.com/profile.php?id=100064158427776">Síguenos en Facebook</a>
-  </p>
+  <p class="nombre" id="fNombre">Detalles y Decoraciones Adriana</p>
+  <p class="datos" id="fDatos"></p>
+  <p class="admin"><a href="admin.html">Administrar sitio</a></p>
 </footer>
 
-<a class="wa-flotante" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20una%20decoraci%C3%B3n." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
+<a class="wa-flotante" id="waFlotante" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
 
 <script>
-const CATEGORIAS = {
-  todas:      "Todas",
-  infantil:   "Cumpleaños infantiles",
-  xv:         "XV años",
-  bodas:      "Bodas",
-  bautizos:   "Bautizos y comuniones",
-  babyshower: "Baby showers",
-  adultos:    "Cumpleaños de adultos",
-  ramos:      "Ramos y arreglos florales",
-  eventos:    "Eventos y centros de mesa",
-  regalos:    "Regalos y canastas"
-};
-
-const DESCS = {
-  todas:      "Fotos reales de nuestros trabajos. Usa los botones de abajo para ver solo una categoría.",
-  infantil:   "Piñatas, globos y temáticas favoritas para fiestas de niños.",
-  xv:         "Decoraciones elegantes para celebrar los XV años.",
-  bodas:      "Arreglos y ambientación para el gran día.",
-  bautizos:   "Detalles delicados para bautizos y primeras comuniones.",
-  babyshower: "Bienvenidas dulces para el nuevo bebé.",
-  adultos:    "Cumpleaños y celebraciones para adultos.",
-  ramos:      "Ramos y arreglos florales para regalar en cualquier ocasión.",
-  eventos:    "Centros de mesa y montaje completo de eventos.",
-  regalos:    "Canastas y detalles personalizados para sorprender."
-};
-
-// [archivo, categoría]
-const FOTOS = [
-["deco_001_1462141079267826.jpg","infantil"],
-["deco_003_1462134189268515.jpg","infantil"],
-["deco_004_1449151770566757.jpg","bautizos"],
-["deco_006_1446629887485612.jpg","bodas"],
-["deco_007_1446629874152280.jpg","bodas"],
-["deco_008_1443528084462459.jpg","bodas"],
-["deco_009_1443528081129126.jpg","bodas"],
-["deco_010_1443528074462460.jpg","bodas"],
-["deco_012_1434094902072444.jpg","infantil"],
-["deco_013_1434094875405780.jpg","infantil"],
-["deco_014_1425742892907645.jpg","regalos"],
-["deco_015_1425742889574312.jpg","regalos"],
-["deco_016_1425742886240979.jpg","regalos"],
-["deco_017_1425742882907646.jpg","regalos"],
-["deco_018_1425742879574313.jpg","regalos"],
-["deco_019_1425742876240980.jpg","regalos"],
-["deco_020_1425742872907647.jpg","regalos"],
-["deco_021_1425742869574314.jpg","regalos"],
-["deco_023_1418923050256296.jpg","babyshower"],
-["deco_024_1418923046922963.jpg","babyshower"],
-["deco_025_1418918836923384.jpg","bautizos"],
-["deco_026_1418859420262659.jpg","infantil"],
-["deco_027_1408240641324537.jpg","xv"],
-["deco_028_1408240637991204.jpg","xv"],
-["deco_029_1403478915134043.jpg","bodas"],
-["deco_030_1403478898467378.jpg","xv"],
-["deco_031_1403478895134045.jpg","xv"],
-["deco_032_1391521526329782.jpg","eventos"],
-["deco_033_1391521522996449.jpg","eventos"],
-["deco_034_1391521519663116.jpg","eventos"],
-["deco_035_1391521516329783.jpg","babyshower"],
-["deco_036_1391521512996450.jpg","babyshower"],
-["deco_037_1391512069664061.jpg","adultos"],
-["deco_038_1391505869664681.jpg","infantil"],
-["deco_039_1389831803165421.jpg","adultos"],
-["deco_040_1375218994626702.jpg","ramos"],
-["deco_041_1375218987960036.jpg","ramos"],
-["deco_042_1375218981293370.jpg","ramos"],
-["deco_043_1375218974626704.jpg","ramos"],
-["deco_044_1375218967960038.jpg","ramos"],
-["deco_045_1375218961293372.jpg","ramos"],
-["deco_046_1375218954626706.jpg","ramos"],
-["deco_047_1375214021293866.jpg","ramos"],
-["deco_048_1375214014627200.jpg","ramos"],
-["deco_049_1375214004627201.jpg","ramos"],
-["deco_050_1375213997960535.jpg","ramos"],
-["deco_051_1375213994627202.jpg","ramos"],
-["deco_052_1375213991293869.jpg","ramos"],
-["deco_053_1366682425480359.jpg","ramos"],
-["deco_054_1366682405480361.jpg","ramos"],
-["deco_055_1365094542305814.jpg","infantil"],
-["deco_056_1365094538972481.jpg","infantil"],
-["deco_057_1365094535639148.jpg","infantil"],
-["deco_058_1365094532305815.jpg","infantil"],
-["deco_059_1365094528972482.jpg","infantil"],
-["deco_060_1365090348972900.jpg","bautizos"],
-["deco_061_1363496049132330.jpg","adultos"],
-["deco_062_1363496045798997.jpg","ramos"],
-["deco_063_1347256564089612.jpg","babyshower"],
-["deco_064_1347244250757510.jpg","eventos"],
-["deco_065_1347244247424177.jpg","eventos"],
-["deco_066_1345198080962127.jpg","ramos"],
-["deco_067_1345198074295461.jpg","ramos"],
-["deco_068_1345198067628795.jpg","ramos"],
-["deco_069_1345198060962129.jpg","ramos"],
-["deco_070_1345198054295463.jpg","ramos"],
-["deco_071_1345198010962134.jpg","babyshower"],
-["deco_072_1345198007628801.jpg","ramos"],
-["deco_073_1342234924591776.jpg","babyshower"],
-["deco_074_1342234921258443.jpg","babyshower"],
-["deco_076_1338139301668005.jpg","eventos"],
-["deco_077_1338139295001339.jpg","eventos"],
-["deco_078_1338139285001340.jpg","eventos"],
-["deco_079_1338139281668007.jpg","eventos"],
-["deco_080_1338139275001341.jpg","eventos"],
-["deco_081_1338139231668012.jpg","eventos"],
-["deco_082_1338139221668013.jpg","eventos"],
-["deco_083_1338139215001347.jpg","eventos"],
-["deco_084_1338118705003398.jpg","adultos"],
-["deco_085_1332595295555739.jpg","xv"],
-["deco_086_1332595292222406.jpg","xv"],
-["deco_087_1331894162292519.jpg","adultos"],
-["deco_088_1329093825905886.jpg","infantil"],
-["deco_089_1326903276124941.jpg","eventos"],
-["deco_090_1326548619493740.jpg","eventos"],
-["deco_091_1323193379829264.jpg","eventos"],
-["deco_092_1323193376495931.jpg","eventos"],
-["deco_093_1323193373162598.jpg","eventos"],
-["deco_094_1323193369829265.jpg","eventos"],
-["deco_095_1318903606924908.jpg","infantil"],
-["deco_096_1315187667296502.jpg","xv"],
-["deco_097_1315187660629836.jpg","eventos"],
-["deco_098_1315187653963170.jpg","eventos"],
-["deco_099_1315187647296504.jpg","xv"],
-["deco_100_1315187640629838.jpg","xv"],
-["deco_100827102017343.jpg","ramos"],
-["deco_101_1315175860631016.jpg","bodas"],
-["deco_102_1315175853964350.jpg","xv"],
-["deco_103_1315175843964351.jpg","xv"],
-["deco_106_1301952881953314.jpg","infantil"],
-["deco_107_1298484858966783.jpg","babyshower"],
-["deco_108_1293090502839552.jpg","adultos"],
-["deco_109_1285206573627945.jpg","infantil"],
-["deco_110_1285185446963391.jpg","adultos"],
-["deco_111_1284543320360937.jpg","infantil"],
-["deco_112_1282387123909890.jpg","babyshower"],
-["deco_113_1282387120576557.jpg","babyshower"],
-["deco_114_1241722447976358.jpg","infantil"],
-["deco_115_1236975721784364.jpg","xv"],
-["deco_116_1120119833469954.jpg","babyshower"],
-["deco_117_1120115563470381.jpg","bautizos"],
-["deco_118_1098425305639407.jpg","infantil"],
-["deco_119_1098425302306074.jpg","infantil"],
-["deco_120_1098420608973210.jpg","bautizos"],
-["deco_121_1073847814763823.jpg","infantil"],
-["deco_122_861324659349474.jpg","eventos"],
-["deco_123_861324612682812.jpg","eventos"],
-["deco_124_861324582682815.jpg","eventos"],
-["deco_125_861324549349485.jpg","infantil"],
-["deco_126_861324512682822.jpg","babyshower"],
-["deco_127_861324486016158.jpg","adultos"],
-["deco_128_861324446016162.jpg","eventos"],
-["deco_129_861324416016165.jpg","eventos"],
-["deco_130_861324382682835.jpg","eventos"],
-["deco_131_861324356016171.jpg","eventos"],
-["deco_132_861324319349508.jpg","eventos"],
-["deco_133_861324276016179.jpg","eventos"],
-["deco_134_861324239349516.jpg","babyshower"],
-["deco_135_861324206016186.jpg","eventos"],
-["deco_136_861324166016190.jpg","adultos"],
-["deco_137_861314392683834.jpg","eventos"],
-["deco_138_861314272683846.jpg","infantil"],
-["deco_139_861314242683849.jpg","eventos"],
-["deco_140_861314219350518.jpg","eventos"],
-["deco_141_861314192683854.jpg","eventos"],
-["deco_142_769189725229635.jpg","adultos"],
-["deco_143_727585876056687.jpg","eventos"],
-["deco_144_611130074368935.jpg","xv"],
-["deco_201_1131196932362244.webp","eventos"],
-["deco_202_797150912433516.jpg","xv"],
-["deco_203_592437326238210.jpg","xv"],
-["deco_204_553124330169510.jpg","infantil"],
-["deco_206_384434220323295.jpg","ramos"],
-["deco_207_291938856239499.jpg","bautizos"],
-["deco_208_291936606239724.jpg","regalos"],
-["deco_210_205524218214297.jpg","ramos"],
-["deco_212_125059039594149.jpg","ramos"],
-["deco_213_100833748683345.jpg","ramos"],
-["deco_214_100827275350659.jpg","ramos"],
-["deco_302_928102842671655.jpg","bodas"],
-["deco_307_376185394481511.jpg","adultos"],
-["deco_308_357576503009067.jpg","eventos"],
-["deco_310_100834288683291.jpg","ramos"],
-["deco_311_100833662016687.jpg","ramos"]
-];
-
 const galeria = document.getElementById('galeria');
 const filtros = document.getElementById('filtros');
 const vacio = document.getElementById('vacio');
+const cargando = document.getElementById('cargando');
 const visor = document.getElementById('visor');
 const visorImg = document.getElementById('visorImg');
 const visorPie = document.getElementById('visorPie');
@@ -550,38 +379,84 @@ const visorWa = document.getElementById('visorWa');
 const cats = document.getElementById('cats');
 const galTitulo = document.getElementById('galTitulo');
 const galDesc = document.getElementById('galDesc');
-let visibles = [], actual = 0;
 
-// conteo y foto de portada por categoría
-const conteo = {}, portadas = {};
-FOTOS.forEach(([archivo, c]) => {
-  conteo[c] = (conteo[c] || 0) + 1;
-  if (!portadas[c]) portadas[c] = archivo;
-});
+let DATOS = null, CAT = {}, visibles = [], actual = 0;
 
-// tarjetas de categorías
-Object.entries(CATEGORIAS).forEach(([clave, nombre]) => {
-  if (clave === 'todas' || !conteo[clave]) return;
-  const card = document.createElement('button');
-  card.className = 'cat-card';
-  card.innerHTML = `<img loading="lazy" src="fotos/${portadas[clave]}" alt="${nombre}"><div class="cat-info"><strong>${nombre}</strong><span>${conteo[clave]} fotos</span></div>`;
-  card.addEventListener('click', () => {
-    activar(clave);
-    document.getElementById('galeria-seccion').scrollIntoView({ behavior: 'smooth' });
+function waLink(texto) {
+  return 'https://wa.me/' + DATOS.negocio.whatsapp + '?text=' + encodeURIComponent(texto);
+}
+function precioTexto(p) {
+  return (p === null || p === undefined || p === '') ? '' : 'desde ' + DATOS.negocio.moneda + Number(p).toLocaleString('es-GT');
+}
+
+fetch('datos.json?v=' + Date.now())
+  .then(r => { if (!r.ok) throw new Error('No se pudo cargar datos.json'); return r.json(); })
+  .then(d => { DATOS = d; iniciar(); })
+  .catch(e => { cargando.textContent = 'No se pudieron cargar las fotos. ' + e.message; });
+
+function iniciar() {
+  const n = DATOS.negocio;
+  DATOS.categorias.forEach(c => CAT[c.clave] = c);
+
+  document.getElementById('hNombre').textContent = n.nombre;
+  document.getElementById('fNombre').textContent = n.nombre;
+  document.getElementById('hLema').textContent = n.lema;
+  document.getElementById('hIntro').textContent = n.intro;
+  document.getElementById('hUbicacion').textContent = '📍 ' + n.ubicacion + '  ·  ' + n.horario;
+  document.title = n.nombre + ' — ' + n.lema;
+
+  const saludo = 'Hola, vi su página web y quisiera información sobre una decoración.';
+  document.getElementById('hContactos').innerHTML =
+    `<a class="btn btn-wa" href="${waLink(saludo)}" target="_blank" rel="noopener">💬 Cotiza por WhatsApp</a>
+     <a class="btn btn-fb" href="${n.facebook}" target="_blank" rel="noopener">📘 Facebook</a>
+     <a class="btn btn-tel" href="tel:+${n.whatsapp}">📞 ${n.telefono}</a>`;
+  document.getElementById('ctaWa').href = waLink('Hola, vi su página web y quisiera cotizar una decoración.');
+  document.getElementById('waFlotante').href = waLink(saludo);
+  document.getElementById('fDatos').innerHTML =
+    `📍 ${n.ubicacion}<br>
+     💬 <a href="${waLink(saludo)}">WhatsApp ${n.telefono}</a><br>
+     📘 <a href="${n.facebook}">Síguenos en Facebook</a>`;
+
+  // conteo y portada por categoría
+  const conteo = {}, portadas = {};
+  DATOS.fotos.forEach(f => {
+    conteo[f.cat] = (conteo[f.cat] || 0) + 1;
+    if (!portadas[f.cat]) portadas[f.cat] = f.archivo;
   });
-  cats.appendChild(card);
-});
 
-// construir filtros con conteo
-Object.entries(CATEGORIAS).forEach(([clave, nombre]) => {
-  if (clave !== 'todas' && !conteo[clave]) return;
-  const b = document.createElement('button');
-  b.className = 'filtro' + (clave === 'todas' ? ' activo' : '');
-  b.dataset.cat = clave;
-  b.innerHTML = nombre + `<small>${clave === 'todas' ? FOTOS.length : conteo[clave]}</small>`;
-  b.addEventListener('click', () => activar(clave));
-  filtros.appendChild(b);
-});
+  DATOS.categorias.forEach(c => {
+    if (!conteo[c.clave]) return;
+    const card = document.createElement('button');
+    card.className = 'cat-card';
+    card.innerHTML = `<img loading="lazy" src="fotos/${c.portada || portadas[c.clave]}" alt="${c.nombre}">
+      <div class="cat-info"><strong>${c.nombre}</strong><span>${conteo[c.clave]} fotos</span></div>`;
+    card.addEventListener('click', () => {
+      activar(c.clave);
+      document.getElementById('galeria-seccion').scrollIntoView({ behavior: 'smooth' });
+    });
+    cats.appendChild(card);
+  });
+
+  const bTodas = document.createElement('button');
+  bTodas.className = 'filtro activo';
+  bTodas.dataset.cat = 'todas';
+  bTodas.innerHTML = `Todas<small>${DATOS.fotos.length}</small>`;
+  bTodas.addEventListener('click', () => activar('todas'));
+  filtros.appendChild(bTodas);
+
+  DATOS.categorias.forEach(c => {
+    if (!conteo[c.clave]) return;
+    const b = document.createElement('button');
+    b.className = 'filtro';
+    b.dataset.cat = c.clave;
+    b.innerHTML = `${c.nombre}<small>${conteo[c.clave]}</small>`;
+    b.addEventListener('click', () => activar(c.clave));
+    filtros.appendChild(b);
+  });
+
+  cargando.style.display = 'none';
+  pintar('todas');
+}
 
 function activar(clave) {
   document.querySelectorAll('.filtro').forEach(f => f.classList.toggle('activo', f.dataset.cat === clave));
@@ -589,15 +464,21 @@ function activar(clave) {
 }
 
 function pintar(cat) {
-  galTitulo.textContent = cat === 'todas' ? 'Todos nuestros trabajos' : CATEGORIAS[cat];
-  galDesc.textContent = DESCS[cat] || '';
+  galTitulo.textContent = cat === 'todas' ? 'Todos nuestros trabajos' : CAT[cat].nombre;
+  galDesc.textContent = cat === 'todas'
+    ? 'Fotos reales de nuestros trabajos. Usa los botones de abajo para ver solo una categoría.'
+    : (CAT[cat].desc || '');
   galeria.innerHTML = '';
-  visibles = FOTOS.filter(([, c]) => cat === 'todas' || c === cat);
+  visibles = DATOS.fotos.filter(f => cat === 'todas' || f.cat === cat);
   vacio.style.display = visibles.length ? 'none' : 'block';
-  visibles.forEach(([archivo, c], i) => {
+  visibles.forEach((f, i) => {
+    const nombreCat = CAT[f.cat] ? CAT[f.cat].nombre : f.cat;
+    const p = precioTexto(f.precio);
     const t = document.createElement('div');
     t.className = 'tarjeta';
-    t.innerHTML = `<img loading="lazy" src="fotos/${archivo}" alt="${CATEGORIAS[c]}"><span class="etiqueta">${CATEGORIAS[c]}</span>`;
+    t.innerHTML = `<img loading="lazy" src="fotos/${f.archivo}" alt="${f.titulo || nombreCat}">
+      <span class="etiqueta">${f.titulo || nombreCat}</span>
+      ${p ? `<span class="precio">${p}</span>` : ''}`;
     t.addEventListener('click', () => abrir(i));
     galeria.appendChild(t);
   });
@@ -605,10 +486,12 @@ function pintar(cat) {
 
 function abrir(i) {
   actual = i;
-  const [archivo, c] = visibles[i];
-  visorImg.src = 'fotos/' + archivo;
-  visorPie.textContent = `${CATEGORIAS[c]} · ${i + 1} / ${visibles.length}`;
-  visorWa.href = 'https://wa.me/50252742005?text=' + encodeURIComponent(`Hola, vi su página web y me gustaría una decoración como las de "${CATEGORIAS[c]}".`);
+  const f = visibles[i];
+  const nombreCat = CAT[f.cat] ? CAT[f.cat].nombre : f.cat;
+  const p = precioTexto(f.precio);
+  visorImg.src = 'fotos/' + f.archivo;
+  visorPie.textContent = (f.titulo || nombreCat) + (p ? ' · ' + p : '') + ` · ${i + 1} / ${visibles.length}`;
+  visorWa.href = waLink(`Hola, vi su página web y me gustaría una decoración como las de "${f.titulo || nombreCat}"${p ? ' (' + p + ')' : ''}.`);
   visor.classList.add('abierto');
   document.body.style.overflow = 'hidden';
 }
@@ -630,8 +513,6 @@ document.addEventListener('keydown', e => {
   if (e.key === 'ArrowLeft') mover(-1);
   if (e.key === 'ArrowRight') mover(1);
 });
-
-pintar('todas');
 </script>
 </body>
 </html>
