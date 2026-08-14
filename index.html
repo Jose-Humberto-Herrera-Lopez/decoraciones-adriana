@@ -54,6 +54,7 @@
     margin-top: .3rem;
   }
   .ubicacion { color: var(--gris); margin-top: .6rem; font-size: .95rem; }
+  .intro { max-width: 640px; margin: .9rem auto 0; font-size: .98rem; }
 
   .contactos {
     display: flex; flex-wrap: wrap; gap: .8rem;
@@ -139,7 +140,7 @@
   .visor.abierto { display: flex; }
   .visor img {
     max-width: min(92vw, 1000px);
-    max-height: 88vh;
+    max-height: 76vh;
     border-radius: 10px;
     box-shadow: 0 20px 60px rgba(0,0,0,.5);
   }
@@ -159,7 +160,7 @@
   .visor .ant { left: 14px; top: 50%; transform: translateY(-50%); }
   .visor .sig { right: 14px; top: 50%; transform: translateY(-50%); }
   .visor .pie {
-    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%);
     color: rgba(255,255,255,.85); font-size: .85rem;
     background: rgba(0,0,0,.4); padding: .3rem 1rem; border-radius: 999px;
   }
@@ -176,6 +177,83 @@
   footer a { color: #f0b7c8; text-decoration: none; }
   footer .datos { margin-top: .8rem; line-height: 2; }
 
+  /* ─── Secciones ─── */
+  .seccion { max-width: 1300px; margin: 0 auto; padding: 3rem 1rem 1rem; }
+  .seccion h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.1rem);
+    text-align: center;
+  }
+  .seccion .sub { text-align: center; color: var(--gris); margin: .4rem auto 0; max-width: 620px; }
+  #galeria-seccion { padding-bottom: .4rem; }
+  #como-pedir { padding-bottom: 3.5rem; }
+
+  /* ─── Tarjetas de categorías ─── */
+  .cats {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 1.8rem;
+  }
+  .cat-card {
+    border: none; padding: 0; background: var(--blanco);
+    border-radius: 16px; overflow: hidden; cursor: pointer;
+    box-shadow: 0 3px 12px rgba(61, 44, 51, .08);
+    text-align: left; font-family: 'Poppins', sans-serif;
+    transition: transform .18s ease, box-shadow .18s ease;
+  }
+  .cat-card:hover { transform: translateY(-3px); box-shadow: 0 10px 26px rgba(61, 44, 51, .16); }
+  .cat-card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+  .cat-card .cat-info { padding: .75rem .9rem .85rem; }
+  .cat-card strong { display: block; font-size: .95rem; font-weight: 600; color: var(--tinta); }
+  .cat-card span { font-size: .8rem; color: var(--gris); }
+
+  /* ─── Pasos para pedir ─── */
+  .pasos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.8rem; }
+  .paso {
+    background: var(--blanco);
+    border-radius: 16px;
+    padding: 1.5rem 1.2rem;
+    text-align: center;
+    box-shadow: 0 3px 12px rgba(61, 44, 51, .08);
+  }
+  .paso .num {
+    display: inline-flex; width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--rosa); color: #fff;
+    align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem; font-weight: 700;
+  }
+  .paso h3 { margin-top: .7rem; font-size: 1.02rem; font-weight: 600; }
+  .paso p { color: var(--gris); font-size: .9rem; margin-top: .3rem; }
+  .cta-centro { text-align: center; margin-top: 1.8rem; }
+  .btn-grande { font-size: 1.05rem; padding: .9rem 1.8rem; }
+
+  /* ─── WhatsApp flotante ─── */
+  .wa-flotante {
+    position: fixed; right: 18px; bottom: 18px; z-index: 60;
+    width: 58px; height: 58px;
+    border-radius: 50%;
+    background: #25d366; color: #fff;
+    font-size: 1.7rem;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, .25);
+    text-decoration: none;
+    transition: transform .15s ease;
+  }
+  .wa-flotante:hover { transform: scale(1.08); }
+
+  .visor .wa-visor {
+    position: absolute; bottom: 16px; left: 50%; transform: translateX(-50%);
+    background: #25d366; color: #fff;
+    text-decoration: none;
+    padding: .55rem 1.2rem;
+    border-radius: 999px;
+    font-size: .9rem;
+    white-space: nowrap;
+  }
+
   @media (max-width: 600px) {
     .galeria { columns: 2 150px; column-gap: 10px; }
     .tarjeta { margin-bottom: 10px; border-radius: 10px; }
@@ -189,6 +267,14 @@
     }
     nav.filtros::-webkit-scrollbar { display: none; }
     .filtro { flex: 0 0 auto; }
+    .visor img { max-height: 66vh; }
+    .visor .pie { bottom: 76px; font-size: .8rem; max-width: 88vw; text-align: center; }
+    .visor .wa-visor { bottom: 22px; font-size: .85rem; }
+    .cats { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .cat-card strong { font-size: .85rem; }
+    .cat-card .cat-info { padding: .6rem .7rem .7rem; }
+    .pasos { grid-template-columns: 1fr; }
+    .wa-flotante { right: 14px; bottom: 14px; width: 54px; height: 54px; }
   }
 </style>
 </head>
@@ -198,13 +284,25 @@
   <img class="logo" src="logo.jpg" alt="Logo de Detalles y Decoraciones Adriana">
   <h1>Detalles y Decoraciones Adriana</h1>
   <p class="tagline">Decoraciones y arreglos para toda ocasión</p>
+  <p class="intro">Creamos decoraciones con globos, flores y detalles para cumpleaños, XV años, bodas, baby showers y toda clase de celebraciones.</p>
   <p class="ubicacion">📍 Ciudad de Guatemala &nbsp;·&nbsp; Siempre abierto</p>
   <div class="contactos">
-    <a class="btn btn-wa" href="https://wa.me/50252742005" target="_blank" rel="noopener">💬 WhatsApp 5274 2005</a>
+    <a class="btn btn-wa" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20una%20decoraci%C3%B3n." target="_blank" rel="noopener">💬 Cotiza por WhatsApp</a>
     <a class="btn btn-fb" href="https://www.facebook.com/profile.php?id=100064158427776" target="_blank" rel="noopener">📘 Facebook</a>
     <a class="btn btn-tel" href="tel:+50252742005">📞 5274 2005</a>
   </div>
 </header>
+
+<section class="seccion" id="servicios">
+  <h2>¿Qué hacemos?</h2>
+  <p class="sub">Decoramos todo tipo de celebraciones. Toca una categoría para ver fotos de nuestros trabajos reales.</p>
+  <div class="cats" id="cats"></div>
+</section>
+
+<section class="seccion" id="galeria-seccion">
+  <h2 id="galTitulo">Todos nuestros trabajos</h2>
+  <p class="sub" id="galDesc"></p>
+</section>
 
 <nav class="filtros" id="filtros"></nav>
 
@@ -213,12 +311,37 @@
   <p class="vacio" id="vacio">No hay fotos en esta categoría.</p>
 </main>
 
+<section class="seccion" id="como-pedir">
+  <h2>¿Cómo pedir tu decoración?</h2>
+  <div class="pasos">
+    <div class="paso">
+      <span class="num">1</span>
+      <h3>Mira nuestros trabajos</h3>
+      <p>Explora la galería y encuentra ideas que te gusten para tu celebración.</p>
+    </div>
+    <div class="paso">
+      <span class="num">2</span>
+      <h3>Escríbenos por WhatsApp</h3>
+      <p>Cuéntanos la ocasión, la fecha y qué tienes en mente.</p>
+    </div>
+    <div class="paso">
+      <span class="num">3</span>
+      <h3>Nosotros nos encargamos</h3>
+      <p>Preparamos una decoración a tu medida para que solo disfrutes tu fiesta.</p>
+    </div>
+  </div>
+  <div class="cta-centro">
+    <a class="btn btn-wa btn-grande" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20cotizar%20una%20decoraci%C3%B3n." target="_blank" rel="noopener">💬 Pedir cotización por WhatsApp</a>
+  </div>
+</section>
+
 <div class="visor" id="visor">
   <button class="cerrar" aria-label="Cerrar">✕</button>
   <button class="ant" aria-label="Anterior">‹</button>
   <img id="visorImg" src="" alt="">
   <button class="sig" aria-label="Siguiente">›</button>
   <p class="pie" id="visorPie"></p>
+  <a class="wa-visor" id="visorWa" href="#" target="_blank" rel="noopener">💬 Me gustaría algo así — consultar</a>
 </div>
 
 <footer>
@@ -229,6 +352,8 @@
     📘 <a href="https://www.facebook.com/profile.php?id=100064158427776">Síguenos en Facebook</a>
   </p>
 </footer>
+
+<a class="wa-flotante" href="https://wa.me/50252742005?text=Hola%2C%20vi%20su%20p%C3%A1gina%20web%20y%20quisiera%20informaci%C3%B3n%20sobre%20una%20decoraci%C3%B3n." target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">💬</a>
 
 <script>
 const CATEGORIAS = {
@@ -242,6 +367,19 @@ const CATEGORIAS = {
   ramos:      "Ramos y arreglos florales",
   eventos:    "Eventos y centros de mesa",
   regalos:    "Regalos y canastas"
+};
+
+const DESCS = {
+  todas:      "Fotos reales de nuestros trabajos. Usa los botones de abajo para ver solo una categoría.",
+  infantil:   "Piñatas, globos y temáticas favoritas para fiestas de niños.",
+  xv:         "Decoraciones elegantes para celebrar los XV años.",
+  bodas:      "Arreglos y ambientación para el gran día.",
+  bautizos:   "Detalles delicados para bautizos y primeras comuniones.",
+  babyshower: "Bienvenidas dulces para el nuevo bebé.",
+  adultos:    "Cumpleaños y celebraciones para adultos.",
+  ramos:      "Ramos y arreglos florales para regalar en cualquier ocasión.",
+  eventos:    "Centros de mesa y montaje completo de eventos.",
+  regalos:    "Canastas y detalles personalizados para sorprender."
 };
 
 // [archivo, categoría]
@@ -408,26 +546,51 @@ const vacio = document.getElementById('vacio');
 const visor = document.getElementById('visor');
 const visorImg = document.getElementById('visorImg');
 const visorPie = document.getElementById('visorPie');
+const visorWa = document.getElementById('visorWa');
+const cats = document.getElementById('cats');
+const galTitulo = document.getElementById('galTitulo');
+const galDesc = document.getElementById('galDesc');
 let visibles = [], actual = 0;
 
+// conteo y foto de portada por categoría
+const conteo = {}, portadas = {};
+FOTOS.forEach(([archivo, c]) => {
+  conteo[c] = (conteo[c] || 0) + 1;
+  if (!portadas[c]) portadas[c] = archivo;
+});
+
+// tarjetas de categorías
+Object.entries(CATEGORIAS).forEach(([clave, nombre]) => {
+  if (clave === 'todas' || !conteo[clave]) return;
+  const card = document.createElement('button');
+  card.className = 'cat-card';
+  card.innerHTML = `<img loading="lazy" src="fotos/${portadas[clave]}" alt="${nombre}"><div class="cat-info"><strong>${nombre}</strong><span>${conteo[clave]} fotos</span></div>`;
+  card.addEventListener('click', () => {
+    activar(clave);
+    document.getElementById('galeria-seccion').scrollIntoView({ behavior: 'smooth' });
+  });
+  cats.appendChild(card);
+});
+
 // construir filtros con conteo
-const conteo = {};
-FOTOS.forEach(([, c]) => conteo[c] = (conteo[c] || 0) + 1);
 Object.entries(CATEGORIAS).forEach(([clave, nombre]) => {
   if (clave !== 'todas' && !conteo[clave]) return;
   const b = document.createElement('button');
   b.className = 'filtro' + (clave === 'todas' ? ' activo' : '');
   b.dataset.cat = clave;
-  b.innerHTML = nombre + (clave === 'todas' ? `<small>${FOTOS.length}</small>` : `<small>${conteo[clave]}</small>`);
-  b.addEventListener('click', () => {
-    document.querySelectorAll('.filtro').forEach(f => f.classList.remove('activo'));
-    b.classList.add('activo');
-    pintar(clave);
-  });
+  b.innerHTML = nombre + `<small>${clave === 'todas' ? FOTOS.length : conteo[clave]}</small>`;
+  b.addEventListener('click', () => activar(clave));
   filtros.appendChild(b);
 });
 
+function activar(clave) {
+  document.querySelectorAll('.filtro').forEach(f => f.classList.toggle('activo', f.dataset.cat === clave));
+  pintar(clave);
+}
+
 function pintar(cat) {
+  galTitulo.textContent = cat === 'todas' ? 'Todos nuestros trabajos' : CATEGORIAS[cat];
+  galDesc.textContent = DESCS[cat] || '';
   galeria.innerHTML = '';
   visibles = FOTOS.filter(([, c]) => cat === 'todas' || c === cat);
   vacio.style.display = visibles.length ? 'none' : 'block';
@@ -445,6 +608,7 @@ function abrir(i) {
   const [archivo, c] = visibles[i];
   visorImg.src = 'fotos/' + archivo;
   visorPie.textContent = `${CATEGORIAS[c]} · ${i + 1} / ${visibles.length}`;
+  visorWa.href = 'https://wa.me/50252742005?text=' + encodeURIComponent(`Hola, vi su página web y me gustaría una decoración como las de "${CATEGORIAS[c]}".`);
   visor.classList.add('abierto');
   document.body.style.overflow = 'hidden';
 }
